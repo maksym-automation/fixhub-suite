@@ -1,9 +1,8 @@
 # FixHub: internal tools for an IT support team
 
-Three small web apps I built for the IT support department of an organization with several buildings and a central warehouse.
-They replaced paper logs and spreadsheets. The team has used them every day on its local network since early 2026.
+Three small web apps I built for an IT support team: printer stock, instructions and shift reports in one place instead of paper.
 
-> The client and its data are confidential, so the code is not public. Screenshots below use demo data.
+> The code is not public. Screenshots below use demo data.
 
 | App | What it does | Version |
 |---|---|---|
@@ -15,16 +14,13 @@ They replaced paper logs and spreadsheets. The team has used them every day on i
 
 ## FixHub.Print
 
-**Before:** cartridges were tracked in a notebook. Nobody knew what was in stock in which building until a printer stopped,
-and every handover needed a paper receipt written by hand.
-
-**Now:** the support engineer picks a brand, a printer model and a compatible cartridge, adds it to the cart and issues it
+The support engineer picks a brand, a printer model and a compatible cartridge, adds it to the cart and issues it
 to a specific office and person. The app writes off the stock, logs the operation and generates a printable receipt (.docx).
 
 ![Dashboard](docs/screens/print-dashboard.png)
 
 - Catalogue by brand → model → compatible consumables, with search, favourites and a cart.
-- Stock per location (buildings, warehouse), with low-stock and out-of-stock alerts on the dashboard.
+- Stock per location, with low-stock and out-of-stock alerts on the dashboard.
 - Issue log, repairs, transfers between locations, generated acts and receipts.
 - Audit log of every change, admin panel, light and dark themes.
 
@@ -47,7 +43,7 @@ Users look the answer up themselves instead of calling support.
 ## FixHub.Raport
 
 A single-page tool that builds the daily shift report in the required format: requests handled, cartridges refilled, who was on shift.
-It runs entirely in the browser and exports a ready .docx. The report used to be typed by hand; now it takes a few clicks.
+It runs entirely in the browser and exports a ready .docx. It takes a few clicks.
 
 ---
 
@@ -61,8 +57,8 @@ flowchart LR
   W --> F[File storage]
 ```
 
-- Python + Flask, SQLite (WAL mode), server-rendered pages with vanilla JavaScript: no build step, easy for the client's admins to maintain.
-- Runs on the client's Windows Server inside a closed network: no cloud, no CDN, all fonts and libraries are served locally.
+- Python + Flask, SQLite (WAL mode), server-rendered pages with vanilla JavaScript: no build step, easy to maintain.
+- Self-hosted: no cloud, no CDN, all fonts and libraries are served locally.
 - Semantic versioning, a changelog for every release (81 entries for FixHub.Print alone), written upgrade and rollback instructions.
 
 ## Stack
@@ -71,5 +67,4 @@ Python · Flask · SQLite · JavaScript · python-docx · PWA
 
 ## My role
 
-All of it. I started by talking to the support team about how they actually work, then did the design, development, deployment on their server,
-training, and I still ship updates.
+All of it: requirements, design, development, deployment, training and updates.
